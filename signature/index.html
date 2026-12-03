@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Email signature</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f4f1ea;margin:0;padding:32px 16px;color:#222}.wrap{max-width:680px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}button{background:#0E1F40;color:#fff;border:0;border-radius:24px;padding:12px 24px;font-size:16px;cursor:pointer;margin:20px 0 6px}#msg{font-size:15px;color:#2e7d32;min-height:22px}ol{line-height:1.7}</style></head>
+<body><div class="wrap"><h1 style="font-size:22px">Your email signature</h1>
+<div class="card"><div id="sig"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="600" style="width:600px;max-width:100%;border-collapse:collapse;background-color:#0E1F40;border-top:4px solid #D4AF37;font-family:Arial,Helvetica,sans-serif;color:#D9DEE9">
+<tr>
+<td width="170" valign="middle" align="center" style="width:170px;padding:22px 10px 22px 24px">
+<img src="https://frenchforexpats.ch/signature/francois.png" width="130" height="130" alt="François Favreau" style="display:block;width:130px;height:130px;border:0;border-radius:65px">
+</td>
+<td valign="middle" style="padding:22px 24px 22px 14px">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:28px;font-weight:bold;color:#FFFFFF">François Favreau</div>
+<div style="font-size:12px;line-height:18px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#D4AF37;padding-top:3px">French Teacher for Expats</div>
+<div style="height:1px;line-height:1px;font-size:1px;background-color:#2A4070;margin:12px 0">&nbsp;</div>
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-size:14px;line-height:22px;color:#D9DEE9">
+<tr><td style="padding-right:10px;color:#D4AF37;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px">Web</td><td><a href="https://frenchforexpats.ch" style="color:#FFFFFF;text-decoration:none">frenchforexpats.ch</a></td></tr>
+<tr><td style="padding-right:10px;color:#D4AF37;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px">Email</td><td><a href="mailto:contact@frenchforexpats.ch" style="color:#FFFFFF;text-decoration:none">contact@frenchforexpats.ch</a></td></tr>
+<tr><td style="padding-right:10px;color:#D4AF37;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px">Insta</td><td><a href="https://www.instagram.com/frenchforexpats/" style="color:#FFFFFF;text-decoration:none">@frenchforexpats</a></td></tr>
+<tr><td style="padding-right:10px;color:#D4AF37;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:1px">Where</td><td style="color:#D9DEE9">Online lessons &middot; Geneva</td></tr>
+</table>
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;margin-top:14px"><tr>
+<td bgcolor="#D4AF37" style="background-color:#D4AF37;border-radius:22px"><a href="https://frenchforexpats.ch/#book" style="display:inline-block;padding:9px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#0A1730;text-decoration:none;border-radius:22px">Book a free 30-minute trial lesson</a></td>
+</tr></table>
+</td>
+</tr>
+</table></div></div>
+<button id="copy" type="button">Copy the signature</button><div id="msg" role="status"></div>
+<ol><li>Click <b>Copy the signature</b>.</li><li>In Zimbra: <b>Preferences &rarr; Signatures</b> (or Settings &rarr; Compose &rarr; Signatures), click <b>New signature</b>.</li><li>Paste (Ctrl+V) in the editor, name it, and select it as the default for new messages and replies. Save.</li></ol></div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var el=document.getElementById('sig'),msg=document.getElementById('msg');
+  var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  s.removeAllRanges();
+  msg.style.color=ok?'#2e7d32':'#b71c1c';
+  msg.textContent=ok?'Copied. Now paste it into Zimbra.':'Could not copy automatically: select the signature with the mouse and press Ctrl+C.';
+});
+</script></body></html>

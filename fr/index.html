@@ -135,7 +135,7 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 <div style="border-left:4px solid #D4AF37;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#D4AF37">Directeur régional, Île-de-France</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">J’ai ensuite dirigé la région Île-de-France pour une société de crédit immobilier.</div></div>
 <div style="border-left:4px solid #D4AF37;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#D4AF37">Formateur en banque</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">J’ai formé des équipes d’une banque traditionnelle et d’une banque en ligne. Expliquer simplement des choses complexes faisait déjà partie de mon quotidien.</div></div>
 </div>
-<p style="margin:0;font-size:19px;line-height:1.6;color:#D9DEE9">Aujourd’hui, j’enseigne le français en ligne depuis Genève. Formation : diplôme bancaire de l’Institut technique bancaire (ITB).</p>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#D9DEE9">Aujourd’hui, j’enseigne le français en ligne depuis Genève. Formation : Diplôme Universitaire de Français Langue Étrangère (DU FLE, Université Grenoble Alpes, 2027) et diplôme bancaire de l’Institut technique bancaire (ITB).</p>
 <div style="background:#14284F;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px"><div style="color:#F0D782;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Hors des cours</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">Je joue aux échecs au niveau international, et de la guitare. Apprendre une langue ressemble un peu aux deux : une pratique régulière, par petites touches, et un vrai plaisir quand tout s’enclenche.</div></div>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
@@ -161,16 +161,12 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 <div><button class="btn gold" onClick="{{togglePrice}}">Tarif sur demande : remplissez le formulaire</button></div>
 <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px;max-width:560px">
-<div style="display:flex;flex-direction:column;gap:6px"><label for="p-country">Pays</label>
-<select id="p-country" value="{{pcountry}}" onChange="{{onCountry}}"><option value="">Choisissez un pays</option><option value="France">France</option><option value="Switzerland">Suisse</option></select></div>
-<sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:6px"><label for="p-need">Expliquez votre besoin</label><textarea id="p-need" rows="4"></textarea></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="p-mail">Votre adresse e-mail</label><input id="p-mail" type="text"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn gold" onClick="{{sendPrice}}">Envoyer la demande</button>
 <sc-if value="{{ priceSent }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#F0D782;max-width:340px">Merci ! Votre demande est bien partie. Je vous réponds par e-mail dès que possible.</span></sc-if></div>
 </div>
-</sc-if>
 </div>
 </sc-if>
 </div>
@@ -424,10 +420,10 @@ document.addEventListener('click',function(e){
   },function(){b.disabled=false;b.textContent=old;status(b,'Désolé, le message n’a pas pu être envoyé. Réessayez dans un instant, ou écrivez directement à contact@frenchforexpats.ch.',false)});
 });
 window.__sendPriceMail=function(){
-  var need=v('p-need'),mail=v('p-mail'),country=v('p-country');
+  var need=v('p-need'),mail=v('p-mail');
   if(!mail||!looksMail(mail)){replaceSent('Merci d’indiquer une adresse e-mail valide pour que je puisse vous répondre.');return}
-  var data={};data[lab('Pays : ')]=country;data[lab('E-mail : ')]=mail;data.Message=need;data.__email=mail;
-  var lines=['Pays : '+country,'',need,'','E-mail : '+mail];
+  var data={};data[lab('E-mail : ')]=mail;data.Message=need;data.__email=mail;
+  var lines=[need,'','E-mail : '+mail];
   post('Demande d’accompagnement administratif',data).then(function(ok){
     if(!ok){replaceSent('Désolé, le message n’a pas pu être envoyé. Réessayez dans un instant, ou écrivez directement à contact@frenchforexpats.ch.')}
   },function(){replaceSent('Désolé, le message n’a pas pu être envoyé. Réessayez dans un instant, ou écrivez directement à contact@frenchforexpats.ch.')});

@@ -135,7 +135,7 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 <div style="border-left:4px solid #D4AF37;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#D4AF37">Regional director, Île-de-France</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">I then led the Île-de-France region for a real estate credit company.</div></div>
 <div style="border-left:4px solid #D4AF37;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#D4AF37">Trainer in banking</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">I trained teams for a traditional bank and for an online bank. Explaining complex things simply was already my daily job.</div></div>
 </div>
-<p style="margin:0;font-size:19px;line-height:1.6;color:#D9DEE9">Today I teach French online from Geneva. Training: banking diploma from the Institut technique bancaire (ITB).</p>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#D9DEE9">Today I teach French online from Geneva. Training: University Diploma in French as a Foreign Language (DU FLE, Université Grenoble Alpes, 2027) and banking diploma from the Institut technique bancaire (ITB).</p>
 <div style="background:#14284F;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px"><div style="color:#F0D782;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Outside the lessons</div><div style="font-size:18px;line-height:1.5;color:#D9DEE9">I play chess at international level, and I play the guitar. Learning a language is a bit like both: small, regular practice, and real pleasure when it clicks.</div></div>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
@@ -161,16 +161,12 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 <div><button class="btn gold" onClick="{{togglePrice}}">Price on request: please fill in the form</button></div>
 <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px;max-width:560px">
-<div style="display:flex;flex-direction:column;gap:6px"><label for="p-country">Country</label>
-<select id="p-country" value="{{pcountry}}" onChange="{{onCountry}}"><option value="">Choose a country</option><option value="France">France</option><option value="Switzerland">Switzerland</option></select></div>
-<sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:6px"><label for="p-need">Explain your need</label><textarea id="p-need" rows="4"></textarea></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="p-mail">Your email</label><input id="p-mail" type="text"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn gold" onClick="{{sendPrice}}">Send request</button>
 <sc-if value="{{ priceSent }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#F0D782;max-width:340px">Thank you! Your request has been sent. I will reply by email as soon as possible.</span></sc-if></div>
 </div>
-</sc-if>
 </div>
 </sc-if>
 </div>
@@ -424,10 +420,10 @@ document.addEventListener('click',function(e){
   },function(){b.disabled=false;b.textContent=old;status(b,'Sorry, the message could not be sent. Please try again in a moment, or write to contact@frenchforexpats.ch.',false)});
 });
 window.__sendPriceMail=function(){
-  var need=v('p-need'),mail=v('p-mail'),country=v('p-country');
+  var need=v('p-need'),mail=v('p-mail');
   if(!mail||!looksMail(mail)){replaceSent('Please enter a valid email address so I can reply.');return}
-  var data={};data[lab('Country: ')]=country;data[lab('Email: ')]=mail;data.Message=need;data.__email=mail;
-  var lines=['Country: '+country,'',need,'','Email: '+mail];
+  var data={};data[lab('Email: ')]=mail;data.Message=need;data.__email=mail;
+  var lines=[need,'','Email: '+mail];
   post('Administrative support request',data).then(function(ok){
     if(!ok){replaceSent('Sorry, the message could not be sent. Please try again in a moment, or write to contact@frenchforexpats.ch.')}
   },function(){replaceSent('Sorry, the message could not be sent. Please try again in a moment, or write to contact@frenchforexpats.ch.')});

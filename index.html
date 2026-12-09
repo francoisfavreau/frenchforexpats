@@ -89,7 +89,12 @@ tap.addEventListener('click',start);
 v.addEventListener('click',function(){if(!tap.hidden)start()});
 s.addEventListener('click',function(){v.muted=!v.muted});
 f.addEventListener('click',function(){if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
-k.addEventListener('click',close);document.addEventListener('keydown',key);tap.focus();
+k.addEventListener('click',close);
+/* clic ou toucher en dehors de l'encadre = Skip (pas si on glisse depuis la barre de lecture) */
+var out=false;
+box.addEventListener('pointerdown',function(e){out=e.target===box});
+box.addEventListener('click',function(e){if(out&&e.target===box)close()});
+document.addEventListener('keydown',key);tap.focus();
 })();
 </script>
 <!-- /intro-film -->

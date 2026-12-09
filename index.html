@@ -49,6 +49,7 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 #intro video{display:block;width:100%;aspect-ratio:16/9;background:#0E1F40}
 #intro .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
 #intro button{font:600 15px 'Source Sans 3',system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #D4AF37;background:transparent;color:#F0D782;cursor:pointer}
+#intro button[hidden]{display:none}
 #intro button.main{background:#D4AF37;color:#0E1F40}
 #intro .screen{position:relative}
 #intro #intro-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#D4AF37;color:#0E1F40;font-size:18px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.45)}
@@ -58,7 +59,7 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 <div class="box">
 <div class="screen">
 <video playsinline preload="auto" poster="/intro/poster.jpg"></video>
-<button type="button" id="intro-tap" hidden>&#128266; Tap for sound</button>
+<button type="button" id="intro-tap">&#9654; Watch with sound</button>
 </div>
 <div class="bar">
 <button type="button" id="intro-sound">&#128266; Sound on</button>
@@ -73,24 +74,20 @@ label{font-weight:600;font-size:15px;color:#F0D782}
 var box=document.getElementById('intro'),v=box.querySelector('video'),s=document.getElementById('intro-sound'),f=document.getElementById('intro-full'),k=document.getElementById('intro-skip'),old=document.documentElement.style.overflow;
 function close(){v.pause();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();box.hidden=true;document.documentElement.style.overflow=old;v.removeAttribute('src');v.load();document.removeEventListener('keydown',key)}
 function key(e){if(e.key==='Escape')close()}
-var tap=document.getElementById('intro-tap'),chosen=false;
-function label(){s.innerHTML=v.paused?'&#9654; Play':(v.muted?'&#128266; Sound on':'&#128263; Sound off');
-  tap.hidden=chosen||(!v.muted&&!v.paused);tap.innerHTML=v.paused?'&#9654; Play with sound':'&#128266; Tap for sound'}
-function soundOn(){chosen=true;if(v.currentTime<8)v.currentTime=0;v.muted=false;v.play();label()}
+var tap=document.getElementById('intro-tap');
+function label(){s.innerHTML=v.muted?'&#128266; Sound on':'&#128263; Sound off';s.hidden=!tap.hidden;f.hidden=!tap.hidden}
+function start(){tap.hidden=true;v.muted=false;v.currentTime=0;v.play();label()}
 box.hidden=false;document.documentElement.style.overflow='hidden';
 v.muted=false;v.src='/intro/intro.mp4';
 v.addEventListener('play',label);v.addEventListener('pause',label);v.addEventListener('volumechange',label);
 v.addEventListener('ended',close);v.addEventListener('error',close);
-/* son d'emblee si le navigateur l'autorise, sinon demarrage muet + bouton */
-var p=v.play();
-if(p&&p.then)p.then(label,function(){if(box.hidden)return;v.muted=true;var q=v.play();if(q&&q.catch)q.catch(label);label()});
-tap.addEventListener('click',soundOn);
-v.addEventListener('click',function(){if(v.muted||v.paused)soundOn()});
-s.addEventListener('click',function(){
-  if(v.muted||v.paused){soundOn()}else{chosen=true;v.muted=true}
-});
+/* un seul clic lance le film avec le son (les navigateurs bloquent le son sans clic) */
+label();
+tap.addEventListener('click',start);
+v.addEventListener('click',function(){if(!tap.hidden)start();else if(v.paused)v.play();else v.pause()});
+s.addEventListener('click',function(){v.muted=!v.muted});
 f.addEventListener('click',function(){if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
-k.addEventListener('click',close);document.addEventListener('keydown',key);k.focus();
+k.addEventListener('click',close);document.addEventListener('keydown',key);tap.focus();
 })();
 </script>
 <!-- /intro-film -->

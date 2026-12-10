@@ -169,7 +169,7 @@ function finish(){st.cur=null;st.done=true;gate()}
 function gate(){app.innerHTML='<div class="fade"><div class="trophy">🎉</div><h2 style="font-size:34px;margin:10px 0 8px">'+C.gateH+'</h2><p class="lead" style="font-size:17px;margin-bottom:20px">'+C.gateP+'</p>'+
  '<form id="gf" novalidate><div class="field"><label for="g-fn">'+C.fn+'</label><input id="g-fn" type="text" autocomplete="given-name" maxlength="40"></div>'+
  '<div class="field"><label for="g-em">'+C.em+' *</label><input id="g-em" type="email" autocomplete="email" required maxlength="160" inputmode="email"></div>'+
- '<div class="hp" aria-hidden="true"><label>Website<input id="g-web" type="text" tabindex="-1" autocomplete="off"></label></div>'+
+ '<div class="hp" aria-hidden="true"><label>W<input id="g-web" type="text" tabindex="-1" autocomplete="off"></label></div>'+
  '<label class="chk"><input id="g-tr" type="checkbox"><span>'+C.trial+'</span></label>'+
  '<div class="err" id="g-err" role="alert"></div><button class="btn go" id="g-go" type="submit" style="width:100%">'+C.see+'</button>'+
  '<p class="small" style="margin:14px 0 0">'+C.priv+'</p></form></div>';
@@ -181,7 +181,7 @@ function gate(){app.innerHTML='<div class="fade"><div class="trophy">🎉</div><
   if(fn&&!/^[\p{L}][\p{L}' .-]{0,39}$/u.test(fn))fn='';
   err.textContent='';btn.disabled=true;btn.textContent=C.sending;
   var sc={};for(var k in st.sc)sc[k]=st.sc[k];
-  var ctl=new AbortController();setTimeout(function(){ctl.abort()},12000);
+  var ctl=new AbortController();setTimeout(function(){ctl.abort()},9000);
   var hp=document.getElementById('g-web').value;if(hp){result(em,true,tr);return}
   fetch('https://app.frenchforexpats.ch/api/lead',{method:'POST',headers:{'content-type':'application/json'},signal:ctl.signal,body:JSON.stringify({email:em,fn:fn,lang:C.lang,level:st.level,scores:sc,trial:tr,src:C.src+(document.referrer?' · '+document.referrer.slice(0,40):'')})})
   .then(function(r){return r.json()}).then(function(j){if(j&&j.err==='bad_mail'){btn.disabled=false;btn.textContent=C.see;err.textContent=C.bademail;return}
@@ -192,7 +192,8 @@ function backup(em,fn,tr,sc){var l=st.level,code=l==='A0'?'A1':l,lbl=(l==='A0'?C
  var det=Object.keys(sc).map(function(k){return k+' '+sc[k][0]+'/'+sc[k][1]}).join(' · ');
  var auto=C.mHello.replace('{n}',fn?' '+fn:'')+'\n\n'+C.mIntro+' '+lbl+'.\n\n'+C.can[l]+'\n\n'+C.nxt[l]+'\n\n'+C.mOffer+' https://frenchforexpats.ch'+C.home+'?'+C.bookq+'='+code+'#book\n\n'+C.mSign;
  var p={_subject:(tr?'Cours d’essai demandé – ':'Test de niveau – ')+lbl+' – '+em,_template:'table',_captcha:'false',_autoresponse:auto,email:em,_replyto:em,'Prénom':fn,'Langue':C.lang.toUpperCase(),'Niveau estimé':lbl,'Détail':det,'Souhaite un cours d’essai':tr?'OUI, à recontacter':'Non','Source':C.src+' (secours)'};
- fetch('https://formsubmit.co/ajax/contact@frenchforexpats.ch',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)})
+ var c2=new AbortController();setTimeout(function(){c2.abort()},10000);
+ fetch('https://formsubmit.co/ajax/contact@frenchforexpats.ch',{method:'POST',signal:c2.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)})
  .then(function(r){return r.json().then(function(j){return r.ok&&(j.success===true||j.success==='true')})}).then(function(ok){result(em,ok,tr)},function(){result(em,false,tr)})}
 function result(em,sent,tr){var l=st.level,code=l==='A0'?'A1':l;
  var bars=LV.map(function(x){var s=st.sc[x];if(!s)return '<div class="bar na"><b>'+x+'</b><div class="t"><i style="width:0"></i></div><span>'+C.notreachedS+'</span></div>';

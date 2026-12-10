@@ -564,5 +564,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 <script>
 (function(){var m=location.search.match(/[?&](?:niveau|level)=(A1|A2|B1|B2|C1|C2)\b/);if(!m)return;var n=0;(function t(){var s=document.getElementById('f-level');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text===m[1]){s.selectedIndex=i;break}}var b=document.getElementById('book');if(b&&location.hash==='#book')b.scrollIntoView();return}if(++n<50)setTimeout(t,100)})()})();
 </script>
+<!-- bulle test de niveau -->
+<style>
+#ffe-lt{position:fixed;right:20px;bottom:20px;z-index:900;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(30px) scale(.8);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+#ffe-lt.on{opacity:1;transform:none}
+#ffe-lt a{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;background:linear-gradient(135deg,#FFD23F,#FFB800);color:#0B1B52;border-radius:999px;padding:12px 22px 12px 12px;font-family:'Figtree',system-ui,sans-serif;box-shadow:0 14px 34px -8px rgba(255,190,0,.7),0 0 0 4px rgba(255,210,63,.25);animation:ltb 2.8s ease-in-out infinite}
+#ffe-lt a:hover{transform:translateY(-3px) scale(1.03)}
+#ffe-lt a:before{content:"";position:absolute;inset:-6px;border-radius:999px;border:3px solid #FFD23F;animation:ltr 2s ease-out infinite;pointer-events:none}
+#ffe-lt .ic{flex:none;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#2F6BFF,#6A3DF5);color:#fff;display:grid;place-items:center;font:800 12.5px 'Figtree',sans-serif;letter-spacing:-.3px}
+#ffe-lt .tx{display:flex;flex-direction:column;line-height:1.15}
+#ffe-lt b{font-size:17px;font-weight:800}
+#ffe-lt small{font-size:13.5px;font-weight:600;opacity:.8}
+#ffe-lt .x{width:30px;height:30px;border-radius:50%;border:0;background:#13287A;color:#DCE4FF;font-size:17px;line-height:1;cursor:pointer;align-self:flex-start;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ffe-lt .x:hover{background:#2F6BFF;color:#fff}
+@keyframes ltr{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+@keyframes ltb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:560px){#ffe-lt{right:12px;bottom:14px}#ffe-lt a{padding:9px 16px 9px 9px;gap:10px}#ffe-lt .ic{width:42px;height:42px;font-size:10.5px}#ffe-lt b{font-size:15px}#ffe-lt small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){#ffe-lt a,#ffe-lt a:before{animation:none}}
+</style>
+<div id="ffe-lt" role="complementary" aria-label="Free level test"><a href="/level-test/"><span class="ic" aria-hidden="true">A1→C2</span><span class="tx"><b>What’s your French level?</b><small>Free test · 5 minutes</small></span></a><button class="x" type="button" aria-label="Close">×</button></div>
+<script>
+(function(){var e=document.getElementById('ffe-lt');try{if(sessionStorage.getItem('ffe-lt-x'))return e.remove()}catch(_){}
+setTimeout(function(){e.classList.add('on')},1200);
+e.querySelector('.x').onclick=function(){e.classList.remove('on');try{sessionStorage.setItem('ffe-lt-x','1')}catch(_){}setTimeout(function(){e.remove()},500)};})();
+</script>
 </body>
 </html>

@@ -42,3 +42,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://frenchforexpats.ch/sitemap.xml

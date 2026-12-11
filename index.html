@@ -10,8 +10,9 @@
 <link rel="canonical" href="https://frenchforexpats.ch/">
 <link rel="alternate" hreflang="en" href="https://frenchforexpats.ch/">
 <link rel="alternate" hreflang="fr" href="https://frenchforexpats.ch/fr/">
+<link rel="alternate" hreflang="x-default" href="https://frenchforexpats.ch/">
 <meta property="og:title" content="Locutio by French for Expats · Online French lessons">
-<meta property="og:description" content="Online French lessons">
+<meta property="og:description" content="Online French lessons for expat families in France, Switzerland and Belgium. Everyday French, school, paperwork and work. Free 30-minute trial lesson.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frenchforexpats.ch/">
 <meta property="og:site_name" content="Locutio by French for Expats">
@@ -22,7 +23,7 @@
 <meta property="og:image:alt" content="Locutio by French for Expats · Online French lessons">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Locutio by French for Expats · Online French lessons">
-<meta name="twitter:description" content="Online French lessons">
+<meta name="twitter:description" content="Online French lessons for expat families in France, Switzerland and Belgium. Everyday French, school, paperwork and work. Free 30-minute trial lesson.">
 <meta name="twitter:image" content="https://frenchforexpats.ch/img/og-en.jpg?v=locutio3">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -32,6 +33,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F7F9FC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://frenchforexpats.ch/#site", "url": "https://frenchforexpats.ch/", "name": "Locutio by French for Expats", "inLanguage": ["en", "fr"]}, {"@type": "EducationalOrganization", "@id": "https://frenchforexpats.ch/#org", "name": "Locutio by French for Expats", "alternateName": "French for Expats", "url": "https://frenchforexpats.ch/", "logo": "https://frenchforexpats.ch/icon-192.png", "description": "One-to-one online French lessons for expat families in France, Switzerland and Belgium.", "email": "contact@frenchforexpats.ch", "telephone": "+33681917299", "sameAs": ["https://www.instagram.com/frenchforexpats"], "areaServed": ["FR", "CH", "BE"], "availableLanguage": ["fr", "en"], "makesOffer": [{"@type": "Offer", "name": "Free trial lesson", "price": "0", "priceCurrency": "CHF"}, {"@type": "Offer", "name": "Standard lesson (1 hour)", "price": "45", "priceCurrency": "CHF"}, {"@type": "Offer", "name": "Professional French lesson (1 hour)", "price": "70", "priceCurrency": "CHF"}]}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Figtree:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap">
 <style>
 body{margin:0;background:#F7F9FC;font-family:'Figtree',system-ui,sans-serif;color:#3D4664}
@@ -99,6 +102,11 @@ body{background:radial-gradient(900px 520px at 88% -8%,rgba(240,125,103,0.16),tr
 .appx-note{font-size:15px;color:#6C7693;line-height:1.5;max-width:560px}
 @media (max-width:640px){.appx-grid{grid-template-columns:1fr}.appx{padding:64px 20px}.appx-in{gap:36px}.appx-ph{order:2;max-width:260px}}
 @media (max-width:640px){.itw{padding:60px 20px}.itw-in{gap:36px}}
+
+/* audit : accessibilité et mobile */
+.skip{position:absolute;left:-999px;top:8px;z-index:10000;background:#1B2542;color:#FFFFFF;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3B5DA6!important;outline-offset:3px!important}
+@media(max-width:640px){h1{font-size:clamp(36px,11vw,60px)!important}h2{font-size:clamp(28px,8vw,38px)!important}}
 </style>
 
 <style>.brand .bs{color:#3B5DA6!important}</style></head>
@@ -121,7 +129,7 @@ body{background:radial-gradient(900px 520px at 88% -8%,rgba(240,125,103,0.16),tr
 </style>
 <div class="box">
 <div class="screen">
-<video playsinline preload="auto" poster="/intro/poster.jpg"></video>
+<video playsinline preload="none" poster="/intro/poster.jpg"></video>
 <button type="button" id="intro-tap">&#9654; Watch with sound</button>
 </div>
 <div class="bar">
@@ -142,6 +150,7 @@ var tap=document.getElementById('intro-tap'),z=document.getElementById('intro-pa
 z.addEventListener('click',function(){if(v.paused)v.play();else v.pause()});
 function label(){s.innerHTML=v.muted?'&#128266; Sound on':'&#128263; Sound off';s.hidden=!tap.hidden;f.hidden=!tap.hidden;z.hidden=!tap.hidden;z.innerHTML=v.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
 function start(){tap.hidden=true;v.controls=true;v.muted=false;v.currentTime=0;v.play();label()}
+try{if(sessionStorage.getItem('ffe-intro')){box.remove();return}sessionStorage.setItem('ffe-intro','1')}catch(e){}
 box.hidden=false;document.documentElement.style.overflow='hidden';
 v.muted=false;v.src='/intro/intro.mp4';
 v.addEventListener('play',label);v.addEventListener('pause',label);v.addEventListener('volumechange',label);
@@ -162,16 +171,19 @@ document.addEventListener('keydown',key);tap.focus();
 </script>
 <!-- /intro-film -->
 <div id="app"></div>
+<noscript><div style="max-width:760px;margin:0 auto;padding:24px;color:#3D4664;font-family:system-ui,sans-serif"><h1>Locutio by French for Expats: online French lessons</h1><p>One-to-one online French lessons for expat families in France, Switzerland and Belgium. Everyday French, school, paperwork and work.</p><ul><li>Free 30-minute trial lesson</li><li>Standard lesson: 45 CHF per hour (pack of 10 hours: 405 CHF)</li><li>Professional goal: 70 CHF per hour (pack of 10 hours: 630 CHF)</li></ul><p><a href="/level-test/">Free level test (A1 to C2)</a> · <a href="/fr/">Français</a></p><p>Contact: <a href="mailto:contact@frenchforexpats.ch">contact@frenchforexpats.ch</a> · +33 6 81 91 72 99</p><p>This site needs JavaScript to display the full page.</p></div></noscript>
 <script type="text/plain" id="tpl">
 <div style="width:100%;background:transparent">
+<a class="skip" href="#main">Skip to content</a>
 
-<div style="max-width:1120px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div role="banner" style="max-width:1120px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
 <a class="brand" href="/"><svg class="ffe" width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Locutio" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgL1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07D67"/><stop offset="1" stop-color="#E3645E"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lgL1)"/><clipPath id="lcL1"><rect x="2" y="2" width="60" height="60" rx="15"/></clipPath><g clip-path="url(#lcL1)"><line x1="2" y1="11.0" x2="62" y2="11.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="20.0" x2="62" y2="20.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="29.0" x2="62" y2="29.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="38.0" x2="62" y2="38.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="47.0" x2="62" y2="47.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="56.0" x2="62" y2="56.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/></g><line x1="15" y1="2.8" x2="15" y2="61.2" stroke="#3B5DA6" stroke-width="2.6"/><path d="M39.59085714285714 17.168 38.00385714285714 17.421Q37.54385714285714 17.513 37.29085714285714 17.6625Q37.03785714285714 17.812 37.03785714285714 18.088V47.528Q37.03785714285714 48.08 37.33685714285714 48.287Q37.63585714285714 48.494 38.18785714285714 48.494H40.99385714285714Q42.12085714285714 48.494 43.236357142857145 48.010999999999996Q44.35185714285714 47.528 45.53635714285714 46.263Q46.72085714285714 44.998 47.98585714285714 42.629L50.561857142857136 37.799Q50.63085714285714 37.684 50.69985714285714 37.638Q50.768857142857144 37.592 50.837857142857146 37.615Q50.929857142857145 37.638 50.96435714285714 37.730000000000004Q50.99885714285714 37.822 50.95285714285714 38.006L48.74485714285714 49.046Q48.67585714285714 49.391 48.62985714285714 49.4715Q48.58385714285714 49.552 48.53785714285714 49.552Q48.42285714285714 49.552 48.10085714285714 49.414Q47.77885714285714 49.276 47.295857142857145 49.138000000000005Q46.81285714285714 49.0 46.191857142857145 49.0H26.273857142857143Q26.15885714285714 49.0 26.08985714285714 48.942499999999995Q26.020857142857142 48.885 26.020857142857142 48.839Q26.020857142857142 48.678 26.34285714285714 48.632L27.92985714285714 48.379Q28.412857142857142 48.287 28.654357142857144 48.1375Q28.895857142857142 47.988 28.895857142857142 47.712V18.088Q28.895857142857142 17.812 28.654357142857144 17.6625Q28.412857142857142 17.513 27.92985714285714 17.421L26.34285714285714 17.168Q26.020857142857142 17.122 26.020857142857142 16.961Q26.020857142857142 16.892000000000003 26.08985714285714 16.846Q26.15885714285714 16.799999999999997 26.273857142857143 16.799999999999997H39.65985714285714Q39.774857142857144 16.799999999999997 39.843857142857146 16.846Q39.91285714285714 16.892000000000003 39.91285714285714 16.961Q39.91285714285714 17.122 39.59085714285714 17.168Z" fill="#FFFFFF"/></svg><span class="bw"><span class="bn">Locutio</span><span class="bs">by French for Expats</span></span></a>
-<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:16px">
+<div role="navigation" aria-label="Main menu" style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:16px">
 <a href="#interview">Interview</a><a href="#exercises">Exercises</a><a href="#appli">The app</a><a href="#family">Family</a><a href="#about">About</a><a href="#prices">Prices</a><a href="#work">Professional French</a><a href="#faq">FAQ</a><a href="/level-test/" style="color:#3B5DA6;font-weight:700">Level test</a><span class="lang-flags" style="display:inline-flex;align-items:center;gap:10px;margin-left:16px;vertical-align:middle"><a href="/" hreflang="en" lang="en" title="English" aria-label="English" aria-current="true" style="display:inline-block;line-height:0;padding:0;margin:0;border:0;text-decoration:none;opacity:1;outline:2px solid #3B5DA6;outline-offset:2px;border-radius:3px"><svg viewBox="0 0 60 40" width="28" height="19" aria-hidden="true" style="display:block;border-radius:3px"><clipPath id="u"><path d="M0 0h60v40H0z"/></clipPath><g clip-path="url(#u)"><path d="M0 0h60v40H0z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></g></svg></a><a href="/fr/" hreflang="fr" lang="fr" title="Français" aria-label="Français" style="display:inline-block;line-height:0;padding:0;margin:0;border:0;text-decoration:none;opacity:.55;outline:none;outline-offset:2px;border-radius:3px"><svg viewBox="0 0 60 40" width="28" height="19" aria-hidden="true" style="display:block;border-radius:3px"><path d="M0 0h20v40H0z" fill="#0055A4"/><path d="M20 0h20v40H20z" fill="#1B2542"/><path d="M40 0h20v40H40z" fill="#EF4135"/></svg></a></span>
 <a class="btn gold" href="#book" style="padding:10px 20px;font-size:15px">Free trial lesson</a>
 </div></div>
 
+<main id="main" tabindex="-1" style="outline:none">
 <div style="max-width:1120px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div class="rise" style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px">
 <div style="color:#3B5DA6;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px">French lessons online · Geneva</div>
@@ -231,7 +243,7 @@ document.addEventListener('keydown',key);tap.focus();
 <div style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3B5DA6">Say it politely: tap a card</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
 <sc-for list="{{flips}}" as="f" hint-placeholder-count="3">
-<button onClick="{{f.toggle}}" aria-label="{{f.label}}" style="background:none;border:0;padding:0;cursor:pointer;perspective:900px;height:150px;text-align:left;font:inherit;color:inherit">
+<button onClick="{{f.toggle}}" aria-label="{{f.label}}" aria-pressed="{{f.pressed}}" style="background:none;border:0;padding:0;cursor:pointer;perspective:900px;height:150px;text-align:left;font:inherit;color:inherit">
 <div style="{{f.inner}}">
 <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#FFFFFF;border:1px solid #DAE3F1;border-radius:16px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px"><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3B5DA6">English</div><div style="font-size:22px;color:#1B2542">{{f.front}}</div></div>
 <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#FFE7E0;border-radius:16px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px"><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B2542">Français</div><div style="font-family:'Fraunces',Georgia,serif;font-size:22px;color:#1B2542;line-height:1.25">{{f.back}}</div></div>
@@ -261,7 +273,7 @@ document.addEventListener('keydown',key);tap.focus();
 <div style="border-left:4px solid #3B5DA6;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Fraunces',Georgia,serif;font-size:21px;color:#3B5DA6">Regional director, Île-de-France</div><div style="font-size:18px;line-height:1.5;color:#3D4664">I then led the Île-de-France region for a real estate credit company.</div></div>
 <div style="border-left:4px solid #3B5DA6;padding-left:16px;display:flex;flex-direction:column;gap:4px"><div style="font-family:'Fraunces',Georgia,serif;font-size:21px;color:#3B5DA6">Trainer in banking</div><div style="font-size:18px;line-height:1.5;color:#3D4664">I trained teams for a traditional bank and for an online bank. Explaining complex things simply was already my daily job.</div></div>
 </div>
-<p style="margin:0;font-size:19px;line-height:1.6;color:#3D4664">Today I teach French online from Geneva. Training: University Diploma in French as a Foreign Language (DU FLE, Université Grenoble Alpes, 2027) and banking diploma from the Institut technique bancaire (ITB).</p>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#3D4664">Today I teach French online from Geneva. Training: University Diploma in French as a Foreign Language (DU FLE, Université Grenoble Alpes), in progress, expected in 2027 and banking diploma from the Institut technique bancaire (ITB).</p>
 <div style="background:#FFFFFF;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px"><div style="color:#3B5DA6;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Outside the lessons</div><div style="font-size:18px;line-height:1.5;color:#3D4664">I play chess at international level, and I play the guitar. Learning a language is a bit like both: small, regular practice, and real pleasure when it clicks.</div></div>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px">
@@ -283,13 +295,13 @@ document.addEventListener('keydown',key);tap.focus();
 <div style="background:#FFFFFF;border:2px solid #3B5DA6;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px">
 <div style="font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#3B5DA6">Real support missions</div>
 <h3 style="margin:0;font-size:28px;color:#3B5DA6">Need administrative support?</h3>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#3D4664;max-width:780px">I help you prepare your files in French: residence, school enrolment, insurance, bank, tax and more. We read the documents together, fill them in correctly and prepare what you need to say. This is language and practical help, not legal advice.</p>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#3D4664;max-width:780px">I help you prepare your files in French: residence permit, school enrolment, insurance, bank, tax and more. We read the documents together, fill them in correctly and prepare what you need to say. This is language and practical help, not legal advice.</p>
 <div><button class="btn gold" onClick="{{togglePrice}}">Price on request: please fill in the form</button></div>
 <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px;max-width:560px">
 <div class="rise" style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:6px"><label for="p-need">Explain your need</label><textarea id="p-need" rows="4"></textarea></div>
-<div style="display:flex;flex-direction:column;gap:6px"><label for="p-mail">Your email</label><input id="p-mail" type="text"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="p-mail">Your email</label><input id="p-mail" type="email" autocomplete="email" aria-required="true"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn gold" onClick="{{sendPrice}}">Send request</button>
 <sc-if value="{{ priceSent }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#3B5DA6;max-width:340px">Thank you! Your request has been sent. I will reply by email as soon as possible.</span></sc-if></div>
 </div>
@@ -318,18 +330,19 @@ document.addEventListener('keydown',key);tap.focus();
 <h2 style="margin:0;font-size:38px;color:#1B2542">Book your free 30-minute lesson</h2>
 <p style="margin:0;font-size:18px;color:#3D4664">Tell me a little about you. I reply with available times.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
-<div style="display:flex;flex-direction:column;gap:6px"><label for="f-name">First name</label><input id="f-name" type="text"></div>
-<div style="display:flex;flex-direction:column;gap:6px"><label for="f-contact">Email or Instagram</label><input id="f-contact" type="text"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f-name">First name</label><input id="f-name" type="text" autocomplete="given-name" aria-required="true"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f-contact">Email or Instagram</label><input id="f-contact" type="text" autocomplete="email" aria-required="true"></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="f-code">Phone / WhatsApp (optional)</label>
 <div style="display:flex;gap:8px"><select id="f-code" value="{{code}}" onChange="{{onCode}}" style="width:150px;flex:0 0 150px">
 <sc-for list="{{codes}}" as="c" hint-placeholder-count="5"><option value="{{c.v}}">{{c.t}}</option></sc-for></select>
-<input id="f-phone" type="text" aria-label="Phone number" style="flex:1 1 auto;min-width:0"></div>
+<input id="f-phone" type="tel" autocomplete="tel-national" aria-label="Phone number" style="flex:1 1 auto;min-width:0"></div>
 <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}"><input id="f-othercode" type="text" aria-label="Your country code" placeholder="Type your country code, for example +65"></sc-if></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="f-who">The lessons are for</label><select id="f-who"><option>Me</option><option>My child</option><option>My spouse</option><option>The whole family</option></select></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="f-level">Your level</label><select id="f-level"><option>I don’t know yet</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="f-goal">Your goal</label><select id="f-goal"><option>Speak in daily life</option><option>Professional French</option><option>Banking and finance French</option><option>Support and games for my child</option><option>Administrative support</option><option>Other</option></select></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px"><label for="f-avail">Availability and comments (optional)</label><textarea id="f-avail" rows="4"></textarea></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#3D4664">Your details are used only to answer your request. The form reaches me through the form service FormSubmit (formsubmit.co, USA). I never sell your data. To have it deleted, write to contact@frenchforexpats.ch.</p>
 <div><button class="btn gold" data-mail="book" type="button">Send my request</button></div>
 </div>
 
@@ -342,17 +355,18 @@ document.addEventListener('keydown',key);tap.focus();
 <p style="margin:0;font-size:18px;line-height:1.5;color:#3D4664">{{f.a}}</p></div>
 </sc-for></div></div>
 
-<div style="max-width:1120px;margin:0 auto;padding:48px 24px 64px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;font-size:16px;color:#3D4664;line-height:1.6">
+</main>
+<div role="contentinfo" style="max-width:1120px;margin:0 auto;padding:48px 24px 64px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;font-size:16px;color:#3D4664;line-height:1.6">
 <div style="display:flex;flex-direction:column;gap:4px">
 <a class="brand" href="/" style="font-size:22px;margin-bottom:8px"><svg class="ffe" width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="Locutio" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgL2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07D67"/><stop offset="1" stop-color="#E3645E"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lgL2)"/><clipPath id="lcL2"><rect x="2" y="2" width="60" height="60" rx="15"/></clipPath><g clip-path="url(#lcL2)"><line x1="2" y1="11.0" x2="62" y2="11.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="20.0" x2="62" y2="20.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="29.0" x2="62" y2="29.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="38.0" x2="62" y2="38.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="47.0" x2="62" y2="47.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/><line x1="2" y1="56.0" x2="62" y2="56.0" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1"/></g><line x1="15" y1="2.8" x2="15" y2="61.2" stroke="#3B5DA6" stroke-width="2.6"/><path d="M39.59085714285714 17.168 38.00385714285714 17.421Q37.54385714285714 17.513 37.29085714285714 17.6625Q37.03785714285714 17.812 37.03785714285714 18.088V47.528Q37.03785714285714 48.08 37.33685714285714 48.287Q37.63585714285714 48.494 38.18785714285714 48.494H40.99385714285714Q42.12085714285714 48.494 43.236357142857145 48.010999999999996Q44.35185714285714 47.528 45.53635714285714 46.263Q46.72085714285714 44.998 47.98585714285714 42.629L50.561857142857136 37.799Q50.63085714285714 37.684 50.69985714285714 37.638Q50.768857142857144 37.592 50.837857142857146 37.615Q50.929857142857145 37.638 50.96435714285714 37.730000000000004Q50.99885714285714 37.822 50.95285714285714 38.006L48.74485714285714 49.046Q48.67585714285714 49.391 48.62985714285714 49.4715Q48.58385714285714 49.552 48.53785714285714 49.552Q48.42285714285714 49.552 48.10085714285714 49.414Q47.77885714285714 49.276 47.295857142857145 49.138000000000005Q46.81285714285714 49.0 46.191857142857145 49.0H26.273857142857143Q26.15885714285714 49.0 26.08985714285714 48.942499999999995Q26.020857142857142 48.885 26.020857142857142 48.839Q26.020857142857142 48.678 26.34285714285714 48.632L27.92985714285714 48.379Q28.412857142857142 48.287 28.654357142857144 48.1375Q28.895857142857142 47.988 28.895857142857142 47.712V18.088Q28.895857142857142 17.812 28.654357142857144 17.6625Q28.412857142857142 17.513 27.92985714285714 17.421L26.34285714285714 17.168Q26.020857142857142 17.122 26.020857142857142 16.961Q26.020857142857142 16.892000000000003 26.08985714285714 16.846Q26.15885714285714 16.799999999999997 26.273857142857143 16.799999999999997H39.65985714285714Q39.774857142857144 16.799999999999997 39.843857142857146 16.846Q39.91285714285714 16.892000000000003 39.91285714285714 16.961Q39.91285714285714 17.122 39.59085714285714 17.168Z" fill="#FFFFFF"/></svg><span class="bw"><span class="bn">Locutio</span><span class="bs">by French for Expats</span></span></a>
 <div class="slogan" style="font-size:18px;margin:-2px 0 8px">Speak French, your way.</div>
 <a href="https://www.instagram.com/frenchforexpats" aria-label="Instagram @frenchforexpats" style="color:#3B5DA6;text-decoration:none;display:inline-flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex:none"><path fill="#1B2542" d="M295.42,6c-53.2,2.51-89.53,11-121.29,23.48-32.87,12.81-60.73,30-88.45,57.82S40.89,143,28.17,175.92c-12.31,31.83-20.65,68.19-23,121.42S2.3,367.68,2.56,503.46,3.42,656.26,6,709.6c2.54,53.19,11,89.51,23.48,121.28,12.83,32.87,30,60.72,57.83,88.45S143,964.09,176,976.83c31.8,12.29,68.17,20.67,121.39,23s70.35,2.87,206.09,2.61,152.83-.86,206.16-3.39S799.1,988,830.88,975.58c32.87-12.86,60.74-30,88.45-57.84S964.1,862,976.81,829.06c12.32-31.8,20.69-68.17,23-121.35,2.33-53.37,2.88-70.41,2.62-206.17s-.87-152.78-3.4-206.1-11-89.53-23.47-121.32c-12.85-32.87-30-60.7-57.82-88.45S862,40.87,829.07,28.19c-31.82-12.31-68.17-20.7-121.39-23S637.33,2.3,501.54,2.56,348.75,3.4,295.42,6m5.84,903.88c-48.75-2.12-75.22-10.22-92.86-17-23.36-9-40-19.88-57.58-37.29s-28.38-34.11-37.5-57.42c-6.85-17.64-15.1-44.08-17.38-92.83-2.48-52.69-3-68.51-3.29-202s.22-149.29,2.53-202c2.08-48.71,10.23-75.21,17-92.84,9-23.39,19.84-40,37.29-57.57s34.1-28.39,57.43-37.51c17.62-6.88,44.06-15.06,92.79-17.38,52.73-2.5,68.53-3,202-3.29s149.31.21,202.06,2.53c48.71,2.12,75.22,10.19,92.83,17,23.37,9,40,19.81,57.57,37.29s28.4,34.07,37.52,57.45c6.89,17.57,15.07,44,17.37,92.76,2.51,52.73,3.08,68.54,3.32,202s-.23,149.31-2.54,202c-2.13,48.75-10.21,75.23-17,92.89-9,23.35-19.85,40-37.31,57.56s-34.09,28.38-57.43,37.5c-17.6,6.87-44.07,15.07-92.76,17.39-52.73,2.48-68.53,3-202.05,3.29s-149.27-.25-202-2.53m407.6-674.61a60,60,0,1,0,59.88-60.1,60,60,0,0,0-59.88,60.1M245.77,503c.28,141.8,115.44,256.49,257.21,256.22S759.52,643.8,759.25,502,643.79,245.48,502,245.76,245.5,361.22,245.77,503m90.06-.18a166.67,166.67,0,1,1,167,166.34,166.65,166.65,0,0,1-167-166.34" transform="translate(-2.5 -2.5)"/></svg><span>@frenchforexpats</span></a>
 <a href="mailto:contact@frenchforexpats.ch" style="color:#3B5DA6;text-decoration:none">contact@frenchforexpats.ch</a>
-<div>+33 6 81 91 72 99</div>
+<a href="tel:+33681917299" style="color:#3B5DA6;text-decoration:none">+33 6 81 91 72 99</a>
 <a href="https://frenchforexpats.ch" style="color:#3B5DA6;text-decoration:none">frenchforexpats.ch</a></div>
 <div style="flex:1 1 420px;max-width:560px;font-size:14px">
 <div style="color:#3B5DA6;font-weight:700;margin-bottom:4px">Legal notice</div>
-Publisher: François. Host: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Form data is used only to answer your request and is never sold or shared. No advertising cookies, no audience tracking. Content is protected; reproduction requires permission.<div style="margin-top:10px;font-weight:600;color:#3D4664">© 2026 French for Expats. All rights reserved. Locutio, its name and logo: all rights reserved. Texts, photos and videos may not be copied, downloaded or reused without written permission.</div></div>
+Publisher: François. Host: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Form data is used only to answer your request and is never sold. Forms reach me through the form service FormSubmit (formsubmit.co, USA); level-test results are handled by the app server. Fonts are loaded from Google Fonts. No advertising cookies, no audience tracking. Content is protected; reproduction requires permission.<div style="margin-top:10px;font-weight:600;color:#3D4664">© 2026 French for Expats. All rights reserved. Locutio, its name and logo: all rights reserved. Texts, photos and videos may not be copied, downloaded or reused without written permission.</div></div>
 </div>
 
 </div>
@@ -365,7 +379,7 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
     const qs = [
-      { tag: 'At the bakery', s: 'Je ____ un croissant, s’il vous plaît.', o: ['demandera','voudrais','mange'], a: 'voudrais', why: '« Je voudrais » (I would like) is the polite way to order.' },
+      { tag: 'At the bakery', s: 'Je ____ un croissant, s’il vous plaît.', o: ['demandera','voudrais','voulez'], a: 'voudrais', why: '« Je voudrais » (I would like) is the polite way to order.' },
       { tag: 'At your child’s school', s: 'Bonjour Madame, comment allez-____ ?', o: ['tu','vous'], a: 'vous', why: 'With a teacher you use « vous », the polite form.' },
       { tag: 'At work', s: 'La réunion de demain ____ à 10 h.', o: ['a commencé','commencera','commençait'], a: 'commencera', why: '« Demain » (tomorrow) calls for the future: commencera.' },
       { tag: 'At the town hall', s: 'Une « pièce d’identité », c’est…', o: ['an ID document','a room in the house','a coin'], a: 'an ID document', why: '« Pièce » can mean a room or a coin, but a « pièce d’identité » is the ID you bring to every appointment.' }
@@ -392,7 +406,7 @@ class Component extends DCLogic {
     ];
     const flips = flipData.map((f, i) => {
       const on = !!(st.flip || {})[i];
-      return { front: f.front, back: f.back, label: 'Flip card: ' + f.front,
+      return { front: f.front, back: f.back, pressed: on ? 'true' : 'false', label: 'Flip card: ' + f.front,
         toggle: () => this.setState({ flip: Object.assign({}, st.flip || {}, { [i]: !on }) }),
         inner: 'position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;transform:' + (on ? 'rotateY(180deg)' : 'none') };
     });
@@ -433,7 +447,7 @@ class Component extends DCLogic {
       pcountry: st.pcountry || '', hasCountry: !!st.pcountry,
       onCountry: (e) => this.setState({ pcountry: e.target.value }),
       priceSent: !!st.priceSent, sendPrice: () => { this.setState({ priceSent: true }); window.__sendPriceMail && window.__sendPriceMail(); },
-      skills: ['Understand the vocabulary of your field and your workplace','Present projects and run meetings with confidence','Lead an interview in French, with full confidence','Write clear emails and reports','Become independent in your integration at work'],
+      skills: ['Understand the vocabulary of your field and your workplace','Present projects and run meetings with confidence','Handle job interviews in French with assurance','Write clear emails and reports','Become independent in your integration at work'],
       gloss: [
         { fr: 'relevé de compte', en: 'bank statement' },
         { fr: 'découvert', en: 'overdraft' },
@@ -446,7 +460,11 @@ class Component extends DCLogic {
         { q: 'Can I learn French from zero?', a: 'Yes. Lessons start at level A1.' },
         { q: 'What happens in the trial lesson?', a: 'We check your level and goals, then I suggest a study plan.' },
         { q: 'What do I need?', a: 'A computer, tablet or phone with a good connection, a camera and a microphone.' },
-        { q: 'Can my whole family learn?', a: 'Yes. Each person has lessons adapted to their level and needs: school, paperwork or work.' }
+        { q: 'Can my whole family learn?', a: 'Yes. Each person has lessons adapted to their level and needs: school, paperwork or work.' },
+        { q: 'Are the lessons online only?', a: 'Yes. All lessons take place online by video call, wherever you live.' },
+        { q: 'Which levels do you teach?', a: 'From A1 (complete beginner) upwards. We check your level in the free trial lesson.' },
+        { q: 'Do you teach children?', a: 'Yes. Children and teens learn with games, images and lots of speaking, around what they hear at school.' },
+        { q: 'How reliable is the online level test?', a: 'It gives a quick estimate on the CEFR scale, from A1 to C2. It is not an official diploma: the trial lesson confirms your level.' }
       ]
     };
   }
@@ -522,7 +540,7 @@ function post(subject,data){
 function status(anchor,msg,ok){
   var s=anchor.parentNode.querySelector('.fs-status');
   if(!s){s=document.createElement('div');s.className='fs-status';s.setAttribute('role','status');s.style.cssText='margin-top:12px;font-size:17px;line-height:1.5';anchor.parentNode.appendChild(s)}
-  s.style.color=ok?'#9fe2b0':'#ffb3b3';s.textContent=msg;
+  s.setAttribute('role',ok?'status':'alert');s.style.color=ok?'#9fe2b0':'#ffb3b3';s.textContent=msg;
 }
 function replaceSent(msg){
   var els=document.querySelectorAll('#app *');
